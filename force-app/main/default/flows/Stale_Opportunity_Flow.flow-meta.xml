@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Autolaunched Flow wrapper for StaleOpportunityAction.
+  Expose as an Agent Action in Agentforce Builder.
+  Inputs: minDaysInactive (Number), maxResults (Number).
+  Output: results collection from the Apex action.
+  Keep this flow READ-ONLY. Add a separate confirmation step/flow
+  before any clone/re-engage write action.
+-->
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>62.0</apiVersion>
+    <label>Stale Opportunity Flow</label>
+    <processType>AutoLaunchedFlow</processType>
+    <status>Active</status>
+    <variables>
+        <name>minDaysInactive</name>
+        <dataType>Number</dataType>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+        <scale>0</scale>
+    </variables>
+    <variables>
+        <name>maxResults</name>
+        <dataType>Number</dataType>
+        <isInput>true</isInput>
+        <isOutput>false</isOutput>
+        <scale>0</scale>
+    </variables>
+    <actionCalls>
+        <name>Find_Stale</name>
+        <label>Find Stale Opportunities</label>
+        <actionName>StaleOpportunityAction</actionName>
+        <actionType>apex</actionType>
+        <inputParameters>
+            <name>minDaysInactive</name>
+            <value><elementReference>minDaysInactive</elementReference></value>
+        </inputParameters>
+        <inputParameters>
+            <name>maxResults</name>
+            <value><elementReference>maxResults</elementReference></value>
+        </inputParameters>
+    </actionCalls>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector><targetReference>Find_Stale</targetReference></connector>
+    </start>
+</Flow>

@@ -1,0 +1,17 @@
+# Salesforce DX
+.sfdx/
+.sf/
+.localdevserver/
+**/.sfdx/
+**/node_modules/
+coverage/
+# OS / editors
+.DS_Store
+.vscode/*
+!.vscode/settings.json
+*.log
+# Secrets — never commit
+.env
+*.key
+*.pem
+auth*.json
