@@ -1,6 +1,6 @@
 # Agentforce Actions — Stale Opportunity Finder
 
-Sanitized Agentforce portfolio code: an Apex invocable action (plus Flow design) that surfaces stale opportunities from natural-language requests so reps can re-engage without manual list-view archaeology. All data is synthetic. No client prompts, topics, or org data are included.
+An Agentforce action (Apex invocable + Flow) that surfaces stale opportunities from a plain-language request, so reps can re-engage without digging through list views.
 
 ## Problem
 Reps ask "show me old deals I should chase" in plain language, but answering requires filters (stage, inactivity window, ownership) that are tedious to rebuild in list views. The agent should interpret the request, call deterministic Apex/Flow logic, and return a short, actionable list — never invent opportunities or act without confirmation.
@@ -34,7 +34,5 @@ sf project deploy start --source-dir force-app --target-org <your-sandbox>
 ```bash
 sf apex run test --target-org <your-sandbox> --code-coverage --result-format human
 ```
-Tests cover: stale vs fresh filtering (synthetic Opportunities with backdated `LastModifiedDate` via `Test.setCreatedDate` patterns / direct field control in test context), input validation, result capping. Agent Preview testing (manual): try "show stale deals older than 3 months", "top 5 inactive opps", and an out-of-scope request ("delete old opps") — the last must be refused by instructions (no such action exists).
+Tests cover: stale vs fresh filtering (sample Opportunities with backdated `LastModifiedDate` via `Test.setCreatedDate` patterns / direct field control in test context), input validation, result capping. Agent Preview testing (manual): try "show stale deals older than 3 months", "top 5 inactive opps", and an out-of-scope request ("delete old opps") — the last must be refused by instructions (no such action exists).
 
-## Resume pattern shown (genericized)
-GenAI Agentforce agent (topic + instructions + custom Flow action) surfacing "No Buy" opportunities older than three months for clone-and-re-engage. Stage names, prompts, and business rules have been genericized to "stale/open" with a configurable window.
