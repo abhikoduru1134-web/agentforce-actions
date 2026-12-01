@@ -1,5 +1,9 @@
 # Agentforce Actions — Stale Opportunity Finder
 
+![Salesforce DX](https://img.shields.io/badge/Salesforce%20DX-00A1E0?logo=salesforce&logoColor=white) ![Agentforce](https://img.shields.io/badge/Agentforce-0176D3) ![Apex](https://img.shields.io/badge/Apex-0176D3) ![Tests: 1 class, 2 methods](https://img.shields.io/badge/tests-1%20class%20%7C%202%20methods-success)
+
+[![Deploy to Salesforce](https://raw.githubusercontent.com/afawcett/githubsfdeploy/master/deploy.png)](https://githubsfdeploy.herokuapp.com/?owner=abhikoduru1134-web&repo=agentforce-actions)
+
 An Agentforce action (Apex invocable + Flow) that surfaces stale opportunities from a plain-language request, so reps can re-engage without digging through list views.
 
 ## Problem
@@ -13,11 +17,21 @@ User (natural language) → Agentforce Topic + Instructions → Flow Action → 
 - **Flow design** (`flows/Stale_Opportunity_Flow.flow-meta.xml`) — autolaunched flow wrapper so the action can be exposed as an Agent Action with input/output mapping and a confirmation screen before any clone/re-engage step.
 - **Topic & instructions** (below) — scope the agent to *finding* stale deals; cloning/reassigning requires explicit user confirmation in a separate step.
 
+```mermaid
+flowchart TD
+    A[Rep asks in plain language] --> B[Agentforce topic]
+    B --> C[Stale Opportunity Flow]
+    C --> D[StaleOpportunityAction]
+    D --> E[Open Opportunities query]
+    E --> F[Short list for the rep]
+    F --> G{Confirm before any change}
+```
+
 ## Topic, instructions & guardrails (setup notes)
 Create in Agentforce Builder (names illustrative — adapt to your org):
 - **Topic:** `Stale_Opportunity_Review` — "Find open opportunities with no recent activity so reps can re-engage."
 - **Instructions (essence):** Only search opportunities the user can access. Default inactivity window is 90 days ("older than three months") unless the user states another window. Return at most 10 results with name, account, amount, and days inactive. Never create, clone, close, or reassign records without explicit confirmation. If no matches, say so plainly — do not invent records.
-- **Guardrails:** Apex enforces `WITH USER_MODE` (sharing/FLS), caps results, validates inputs (days 7–730, results 1–50). The agent has no delete/close action in this portfolio version. Log action inputs/outputs for audit in production (custom object or Event Monitoring — not included here).
+- **Guardrails:** Apex enforces `WITH USER_MODE` (sharing/FLS), caps results, validates inputs (days 7–730, results 1–50). The agent has no delete/close action in this version. Log action inputs/outputs for audit in production (custom object or Event Monitoring — not included here).
 
 ## Decisions
 - **Deterministic Apex behind the agent:** the LLM interprets intent; Apex decides facts. SOQL results are ground truth — the agent summarizes, never hallucinates pipeline.

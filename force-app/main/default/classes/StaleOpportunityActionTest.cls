@@ -3,14 +3,14 @@ private class StaleOpportunityActionTest {
 
     @IsTest
     static void returnsOnlyStaleOpenOpps() {
-        Account acc = new Account(Name = 'Synthetic Agent Account');
+        Account acc = new Account(Name = 'Sample Agent Account');
         insert acc;
         Opportunity stale = new Opportunity(
-            Name = 'Synthetic Stale Opp', AccountId = acc.Id,
+            Name = 'Sample Stale Opp', AccountId = acc.Id,
             StageName = 'Qualification', CloseDate = Date.today().addDays(30), Amount = 75000
         );
         Opportunity fresh = new Opportunity(
-            Name = 'Synthetic Fresh Opp', AccountId = acc.Id,
+            Name = 'Sample Fresh Opp', AccountId = acc.Id,
             StageName = 'Qualification', CloseDate = Date.today().addDays(30), Amount = 10000
         );
         insert new List<Opportunity>{ stale, fresh };
